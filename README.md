@@ -1,29 +1,36 @@
 # rupee.
 
-Personal finance tracking for accounts, transactions, budgets, and PDF reports. Sign-in and cloud saving keep each person's records in their own Firebase account.
+A private personal khata for accounts, income, expenses, budgets, monthly PDF reports, and CSV exports. Each person signs in to their own Firebase account; one person's records are not shared with siblings.
 
-## Firebase setup
+## Publish this version on GitHub Pages
 
-The app uses Firebase Authentication and Cloud Firestore. Firebase web configuration is included in `firebase-cloud.js`; Firestore security rules restrict each person's data to their own signed-in account.
+1. Replace the current repository files with every file in this folder, including `enhancements.js`.
+2. Commit the upload to the `main` branch. In **Settings → Pages**, keep **Deploy from a branch**, `main`, and `/(root)` selected. GitHub Pages should deploy after the commit.
+3. In Firebase Console → **Firestore Database → Rules**, publish the contents of `firestore.rules`. This version stores each user's records under `users/{userId}/accounts`, `users/{userId}/transactions`, and `users/{userId}/budgets`.
+4. In Firebase Console → **Authentication → Sign-in method**, enable **Email/Password** and **Google**.
+5. Under **Authentication → Settings → Authorized domains**, include `theboss-shark.github.io` and any other hostname you use.
+6. Open your GitHub Pages link, refresh once after deployment, then sign in. If an installed copy keeps old files, close it and reopen the HTTPS link so the updated service worker can refresh its cache.
 
-1. In Firebase Console → **Authentication → Sign-in method**, enable **Email/Password** and **Google**.
-2. Under **Authentication → Settings → Authorized domains**, add `theboss-shark.github.io` (and any other domain hosting the app).
-3. In **Firestore Database → Rules**, publish the rules from `firestore.rules`.
-4. Upload all app files to the root of the GitHub repository and wait for GitHub Pages to deploy.
-5. Open the HTTPS app link. You can continue with Google or create an email account. Email sign-up sends a verification link. A password must be at least 6 characters; confirmation is checked before creating the account.
+The Firebase configuration in `firebase-cloud.js` is public web-app configuration. Firestore rules are what protect each user's records. Never share your Firebase owner credentials.
 
-The Firebase SDK is pinned to version 12.19.0 to avoid the newer Auth IndexedDB timeout that could show `DB_TIMEOUT` during sign-in. The app uses Google's account chooser when Google sign-in is selected.
+## Using Rupee
 
-Each sibling should use their own sign-in. Sharing one sign-in shares that one account's finance data.
+- **Accounts** are separate pockets for cash, a bank account, or a mobile wallet. Create one with its current balance, then choose it when adding a transaction so Rupee updates the right balance.
+- **Activity** stores income and expenses, including the date and event time. New entries also save the time they were first recorded and last edited.
+- **Budgets** set a monthly spending limit for a category.
+- **Insights** summarize income sources and spending categories.
+- **Settings** contains profile name, theme, language, downloads, and sign-out.
+- **PDF report** opens the browser's print/save screen. Choose **Save as PDF**. CSV exports a spreadsheet-friendly copy.
+- **Language** currently supports English and Urdu. Theme and language choices stay on the current device.
 
-## Phone and cloud use
+Time labels are based on the device clock. “Event time” is the time the user entered for the transaction; “Recorded at” is the app's timestamp when the entry was saved. This is useful recordkeeping, not a tamper-proof audit certificate.
 
-Open the published HTTPS link. In Chrome on Android, choose **Install app** or **Add to Home screen**. In Safari on iPhone, tap **Share → Add to Home Screen**. Sign in with the same email on another device to access that account's cloud records. Cloud sign-in and saving need an internet connection; offline sync is planned for the next project step.
+## Sign-in and privacy
+
+Google sign-in uses Google's account chooser. Email sign-up sends an email verification link. Each sibling should use their own email or Google account. Signing in on another phone retrieves the matching cloud account's records. Cloud sign-in and syncing need internet access.
+
+Email verification and password reset emails can appear in spam. Follow the email link, then return to Rupee and choose **I verified my email — continue** if the screen has not updated.
 
 ## Existing device records
 
-Your previous browser-saved records are not copied into a new Firebase account yet. Keep the old browser data until local-to-cloud migration is added in step 2. Do not clear browser data in the meantime.
-
-## PDF reports
-
-Tap **PDF report**. In the print dialog, choose **Save as PDF**. On a phone, use the browser's print or share option to save it to Files or Downloads. The PDF is generated on your device.
+Keep the older browser copy until you have checked whether it has records you need. Records stored only in that browser are not automatically imported into a Firebase account.

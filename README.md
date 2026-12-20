@@ -1,30 +1,33 @@
 # rupee.
 
-A private, personal money tracker with a responsive dashboard, accounts, transactions, category budgets, PDF reports, and an optional installable home-screen app.
+A personal finance tracker for accounts, transactions, budgets, and PDF reports. Sign-in and cloud saving keep each person's records in their own Firebase account.
 
-## Start on your computer
+## Firebase setup for cloud accounts
 
-Open `index.html` to look around. The app starts with clearly labelled sample entries. Choose **Continue without saving** to explore without keeping changes, or **Save my data on this device** to let the app keep your finance data in this browser. The app never sends your financial entries to a server. Use a trusted, private browser profile on a device you control.
+This version uses Firebase Authentication and Cloud Firestore. Do not enable Analytics for this app; it is not needed. The Firebase web configuration is included in `firebase-cloud.js`. It identifies your Firebase project, while the Firestore rules below protect each person's records.
 
-When you are ready to replace the examples, choose **Clear samples & start fresh** in the banner. Add an account with the current amount in it, then tap **Add transaction** whenever money comes in or goes out. Use **Edit** on a transaction or account to correct it. Budgets are optional. The **How to use** button explains the basics inside the app.
+1. In Firebase Console → **Authentication** → **Sign-in method**, enable **Email/Password**.
+2. In Authentication → **Settings** → **Authorized domains**, add `theboss-shark.github.io` (and any domain you use to host the app). `localhost` is useful for local testing.
+3. In Firestore Database → **Rules**, replace the rules with the contents of `firestore.rules`, then click **Publish**. Without these rules, cloud access is denied.
+4. Upload all app files to the root of the `main` branch in your GitHub repository and let GitHub Pages deploy.
+5. Open the HTTPS site, create an account with your email and a password of at least 6 characters, then use the reset link if you forget the password.
 
-## Save a PDF report
+Each sibling should create a separate sign-in. Sharing one sign-in shares that one account's finance data. Do not use the same login for multiple people.
 
-Tap **PDF report**. Your browser opens its print screen; choose **Save as PDF**. On a phone, use the browser's print or share menu to save the PDF to Files or Downloads. The report contains the selected month's income, expenses, net amount, account balances, budgets, and transactions. The browser asks where to save the PDF. PDFs are files; they are not stored inside browser local storage.
+## Use on your phone
 
-## Use it on your phone and share it
+Open the published HTTPS link. In Chrome on Android, choose **Install app** or **Add to Home screen** from the browser menu. In Safari on iPhone, tap **Share** → **Add to Home Screen**. The app can be installed on multiple devices; sign in with the same email to access the same cloud account.
 
-For a dependable phone link, this folder needs to be published as a small HTTPS website. Opening the computer's `index.html` is fine for a preview, but that computer file path is not a link your siblings can open on their phones.
+Cloud sign-in and cloud saving require internet access. Offline caching and queued sync are planned for the next project step. Until that is added, avoid making changes while offline. This version writes accounts, transactions, and budgets to private per-user Firestore collections.
 
-1. Publish the app files (`index.html`, `styles.css`, `extras.css`, `app.js`, `manifest.json`, `icon.svg`, and `sw.js`) to a static website host that serves HTTPS. No database or account system is needed for the app.
-2. Open the secure website link on your phone. In Chrome on Android, open the browser menu and choose **Install app** or **Add to Home screen**. In Safari on iPhone, tap **Share**, then **Add to Home Screen**.
-3. Send the website link to your siblings. They open it on their own phones and add it to their home screens the same way.
+## Existing device records
 
-Each sibling starts with their own sample data and must choose their own save preference. Each person's finance data remains in their own browser on their own device; the app does not sync it between phones. The static website can be public, so do not put personal finance entries into the website files themselves. Only the app code and empty sample data belong there.
+Records you previously saved in the browser are left on that device and are not automatically copied to a new Firebase account yet. A new cloud account starts empty. Keep the old app/device data until the next step, where local-to-cloud migration and offline sync will be added. Do not clear browser data in the meantime.
 
-## Keeping and clearing data
+## PDF reports
 
-Saved data stays in the browser on the device where it was entered. It does not automatically move to a new phone or browser. Browser cleanup can delete it. **Manage saving** in the overview lets you turn device saving off and erase saved entries; this action asks you to confirm first.
+Tap **PDF report**. In the print dialog, choose **Save as PDF**. On a phone, use the browser's print or share option to save the report to Files or Downloads. The PDF is generated on your device.
 
-PDF reports are designed for reading or sharing. They do not contain credentials or bank connection details because Rupee does not connect to banks.
-Thanks for using my APP.
+## Run locally
+
+Because sign-in uses Firebase, use an internet connection for the first load and account actions. Opening `index.html` directly can be blocked by browser security; for a local preview, serve this folder through a local web server. Keep the app on HTTPS when you share it.

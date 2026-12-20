@@ -14,10 +14,14 @@
     const root = uid => db.collection('users').doc(uid).collection('finance');
     let lastSaved = {accounts:new Map(),transactions:new Map(),budgets:new Map()}, writeQueue=Promise.resolve();
     window.rupeeCloud = {
+      get currentUser(){return auth.currentUser},
       onAuth: (callback, onError) => auth.onAuthStateChanged(callback, onError),
       signIn: (email, password) => auth.signInWithEmailAndPassword(email, password),
       signUp: (email, password) => auth.createUserWithEmailAndPassword(email, password),
+      signInGoogle: () => { const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});return auth.signInWithRedirect(provider); },
+      sendVerification: user => user.sendEmailVerification({url:location.origin+location.pathname}),
       reset: email => auth.sendPasswordResetEmail(email),
+      updateProfile: name => auth.currentUser.updateProfile({displayName:name}),
       signOut: () => auth.signOut(),
       async load(uid) {
         const r=root(uid), names=['accounts','transactions','budgets'];

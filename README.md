@@ -1,36 +1,36 @@
 # rupee.
 
-A private personal khata for accounts, income, expenses, budgets, monthly PDF reports, and CSV exports. Each person signs in to their own Firebase account; one person's records are not shared with siblings.
+A private personal khata for accounts, income, expenses, budgets, finance learning, and practical work planning. Each person signs in to their own Firebase account; one sibling's records are not shared with another.
 
-## Publish this version on GitHub Pages
+## Publish the current version
 
-1. Replace the current repository files with every file in this folder, including `enhancements.js`.
-2. Commit the upload to the `main` branch. In **Settings → Pages**, keep **Deploy from a branch**, `main`, and `/(root)` selected. GitHub Pages should deploy after the commit.
-3. In Firebase Console → **Firestore Database → Rules**, publish the contents of `firestore.rules`. This version stores each user's records under `users/{userId}/accounts`, `users/{userId}/transactions`, and `users/{userId}/budgets`.
-4. In Firebase Console → **Authentication → Sign-in method**, enable **Email/Password** and **Google**.
-5. Under **Authentication → Settings → Authorized domains**, include `theboss-shark.github.io` and any other hostname you use.
-6. Open your GitHub Pages link, refresh once after deployment, then sign in. If an installed copy keeps old files, close it and reopen the HTTPS link so the updated service worker can refresh its cache.
+1. Extract the delivered ZIP. Replace the old repository files with all files inside it, including `enhancements.js`.
+2. Commit to `main`. In GitHub **Settings → Pages**, keep **Deploy from a branch**, `main`, and `/(root)` selected.
+3. In Firebase **Firestore Database → Rules**, publish the supplied `firestore.rules`. Records are stored under `users/{userId}/accounts`, `users/{userId}/transactions`, and `users/{userId}/budgets`.
+4. In Firebase **Authentication → Sign-in method**, enable **Email/Password** and **Google**.
+5. Under Authentication **Settings → Authorized domains**, add the exact hostname used by the published app (for example, `theboss-shark.github.io`).
+6. Open the Pages link again after deployment. Close and reopen an installed copy if it still shows its older cached files.
 
-The Firebase configuration in `firebase-cloud.js` is public web-app configuration. Firestore rules are what protect each user's records. Never share your Firebase owner credentials.
+Google sign-in opens a popup first and uses a redirect if the browser blocks popups. If the account is accepted but records cannot be fetched, Rupee identifies this separately and provides a retry; verify that the latest Firestore rules were published.
 
-## Using Rupee
+The Firebase web configuration in `firebase-cloud.js` is public app configuration. Firestore rules restrict access to the signed-in user's records. Do not share Firebase owner credentials.
 
-- **Accounts** are separate pockets for cash, a bank account, or a mobile wallet. Create one with its current balance, then choose it when adding a transaction so Rupee updates the right balance.
-- **Activity** stores income and expenses, including the date and event time. New entries also save the time they were first recorded and last edited.
-- **Budgets** set a monthly spending limit for a category.
-- **Insights** summarize income sources and spending categories.
-- **Settings** contains profile name, theme, language, downloads, and sign-out.
-- **PDF report** opens the browser's print/save screen. Choose **Save as PDF**. CSV exports a spreadsheet-friendly copy.
-- **Language** currently supports English and Urdu. Theme and language choices stay on the current device.
+## Personal finance pages
 
-Time labels are based on the device clock. “Event time” is the time the user entered for the transaction; “Recorded at” is the app's timestamp when the entry was saved. This is useful recordkeeping, not a tamper-proof audit certificate.
+- **Accounts** are separate pockets for cash, a bank account, or a wallet. Add the current balance and choose the account when recording a transaction so the correct balance updates.
+- **Activity** records income and expenses, including event date/time and the app's first-saved and last-updated timestamps.
+- **Budgets** give a category a monthly spending limit.
+- **Insights** groups monthly income sources and spending categories.
+- **Money playbook** has 62 searchable lessons, a daily featured lesson, and saved lessons. They are original short takeaways inspired by broad themes from the books, films, and podcasts named on each card; they are not copied passages or personalised investment instructions.
+- **Work toolkit** includes a cash runway estimate, a per-unit gross margin check, a three-priority daily list, and a weekly review checklist. Tasks and calculator inputs are stored locally on that device; they do not sync to Firebase.
+- **Settings** contains profile name, light/dark display, English/Urdu language, CSV/PDF exports, and sign-out.
 
-## Sign-in and privacy
+## Records and time labels
 
-Google sign-in uses Google's account chooser. Email sign-up sends an email verification link. Each sibling should use their own email or Google account. Signing in on another phone retrieves the matching cloud account's records. Cloud sign-in and syncing need internet access.
+The transaction's **event time** is entered by the user. **Recorded at** and **updated at** are app timestamps based on that device's clock. They support ordinary recordkeeping, not a tamper-proof audit trail. The PDF report includes transaction, account, and budget timestamps. Its print dialog lets the user choose **Save as PDF**. CSV downloads a spreadsheet-friendly export.
 
-Email verification and password reset emails can appear in spam. Follow the email link, then return to Rupee and choose **I verified my email — continue** if the screen has not updated.
+## Shared family use
 
-## Existing device records
+Each sibling should use their own Google or email account. Signing in on another phone retrieves that account's cloud records. Cloud sign-in and syncing need internet access. English and Urdu are available; theme and language choices are stored on the current device.
 
-Keep the older browser copy until you have checked whether it has records you need. Records stored only in that browser are not automatically imported into a Firebase account.
+Email verification and password-reset messages may appear in spam. Keep an older browser copy until any device-only records you need have been moved; old local records are not automatically imported into Firebase.

@@ -18,7 +18,7 @@
       onAuth: (callback, onError) => auth.onAuthStateChanged(callback, onError),
       signIn: (email, password) => auth.signInWithEmailAndPassword(email, password),
       signUp: (email, password) => auth.createUserWithEmailAndPassword(email, password),
-      signInGoogle: () => { const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});return auth.signInWithRedirect(provider); },
+      signInGoogle: async () => { const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});try{return await auth.signInWithPopup(provider)}catch(error){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(error.code))return auth.signInWithRedirect(provider);throw error} },
       getRedirectResult: () => auth.getRedirectResult(),
       sendVerification: user => user.sendEmailVerification({url:location.origin+location.pathname}),
       reset: email => auth.sendPasswordResetEmail(email),
@@ -26,7 +26,7 @@
       signOut: () => auth.signOut(),
       async load(uid) {
         const r=root(uid), names=['accounts','transactions','budgets'];
-        const lists=await Promise.all(names.map(name=>r.collection(name).get()));
+        const lists=await Promise.race([Promise.all(names.map(name=>r.collection(name).get())),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Cloud record check timed out. Confirm internet access and the published Firestore rules, then try again.')),20000))]);
         const result={demo:false};
         names.forEach((name,i)=>{result[name]=lists[i].docs.map(doc=>doc.data());lastSaved[name]=new Map(result[name].map(item=>[item.id,JSON.stringify(item)]))});
         return result;

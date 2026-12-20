@@ -11,7 +11,7 @@
   try {
     firebase.initializeApp(config);
     const auth = firebase.auth(), db = firebase.firestore();
-    const root = uid => db.collection('users').doc(uid).collection('finance');
+    const root = uid => db.collection('users').doc(uid);
     let lastSaved = {accounts:new Map(),transactions:new Map(),budgets:new Map()}, writeQueue=Promise.resolve();
     window.rupeeCloud = {
       get currentUser(){return auth.currentUser},

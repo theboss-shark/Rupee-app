@@ -27,3 +27,4 @@ Each sibling starts with their own sample data and must choose their own save pr
 Saved data stays in the browser on the device where it was entered. It does not automatically move to a new phone or browser. Browser cleanup can delete it. **Manage saving** in the overview lets you turn device saving off and erase saved entries; this action asks you to confirm first.
 
 PDF reports are designed for reading or sharing. They do not contain credentials or bank connection details because Rupee does not connect to banks.
+Thanks for using my APP.

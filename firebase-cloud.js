@@ -19,6 +19,7 @@
       signIn: (email, password) => auth.signInWithEmailAndPassword(email, password),
       signUp: (email, password) => auth.createUserWithEmailAndPassword(email, password),
       signInGoogle: () => { const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});return auth.signInWithRedirect(provider); },
+      getRedirectResult: () => auth.getRedirectResult(),
       sendVerification: user => user.sendEmailVerification({url:location.origin+location.pathname}),
       reset: email => auth.sendPasswordResetEmail(email),
       updateProfile: name => auth.currentUser.updateProfile({displayName:name}),
